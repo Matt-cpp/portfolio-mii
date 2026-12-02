@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Matt — Étudiant en BUT Informatique | Portfolio</title>
+  <meta name="description" content="Portfolio de Matt, étudiant en 2e année de BUT Informatique à l'IUT de Maubeuge, passionné de développement bas niveau. Recherche un stage de février à juin 2027.">
+  <meta name="author" content="Matt">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1f2a" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph (partage sur les réseaux) -->
+  <!-- TODO : remplacer https://example.com par l'URL réelle du site une fois déployé -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Matt — Portfolio">
+  <meta property="og:description" content="Étudiant en BUT Informatique, passionné de développement bas niveau. Recherche un stage de février à juin 2027.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/mii/mii.png">
+  <meta property="og:image:alt" content="Le Mii de Matt">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Langues alternatives : à activer quand la version anglaise existera -->
+  <!-- <link rel="alternate" hreflang="en" href="https://example.com/en/"> -->
+
+  <link rel="icon" href="assets/mii/mii.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Applique le thème enregistré avant l'affichage, pour éviter un flash de couleur -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) { /* localStorage indisponible : on garde le thème système */ }
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="nav__logo" href="#accueil" aria-label="Matt, retour à l'accueil">
+        <span class="mini-mii" data-mii-frame>
+          <img src="assets/mii/mii.png" alt="" width="36" height="36" data-mii-img>
+          <span class="mii-placeholder mii-placeholder--mini" aria-hidden="true"></span>
+        </span>
+        <span class="nav__name">Matt</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Ouvrir le menu</span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Mode sombre</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 id="hero-title" class="visually-hidden">Matt, étudiant en BUT Informatique</h1>
+
+        <!-- Le Mii : un bouton pour qu'il soit utilisable au clavier -->
+        <div class="hero__mii">
+          <button class="mii" type="button" data-mii aria-describedby="mii-hint">
+            <span class="mii__frame" data-mii-frame>
+              <img class="mii__img" src="assets/mii/mii.png"
+                   alt="Le Mii de Matt, son avatar" width="320" height="320" data-mii-img>
+              <span class="mii-placeholder" aria-hidden="true">Mii ici</span>
+            </span>
+            <span class="mii__shadow" aria-hidden="true"></span>
+          </button>
+          <p id="mii-hint" class="mii__hint">Clique sur moi&nbsp;!</p>
+        </div>
+
+        <div class="hero__talk">
+          <div class="bubble">
+            <!-- Texte complet lu par les lecteurs d'écran (une seule annonce) -->
+            <p class="visually-hidden" aria-live="polite" data-bubble-sr></p>
+            <!-- Texte animé lettre par lettre, masqué aux lecteurs d'écran -->
+            <p class="bubble__text" aria-hidden="true">
+              <span data-bubble-text></span><span class="bubble__caret"></span>
+            </p>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projets">Voir mes projets</a>
+            <!-- TODO : déposer le CV dans assets/cv-matt.pdf -->
+            <a class="btn btn--ghost" href="assets/cv-matt.pdf" download>Télécharger mon CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section class="section" id="a-propos" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">À propos</h2>
+        <div class="card about">
+          <p>
+            Je suis étudiant en 2<sup>e</sup> année de <strong>BUT Informatique</strong>, parcours
+            Réalisation d'Applications, à l'IUT de Maubeuge (Université Polytechnique Hauts-de-France).
+          </p>
+          <p>
+            Ce qui m'attire le plus, c'est le <strong>développement bas niveau</strong> : comprendre
+            ce qui se passe sous le capot, de la gestion mémoire en C jusqu'aux garanties du compilateur Rust.
+          </p>
+          <p>
+            Ma principale qualité est l'<strong>adaptabilité</strong> : je passe volontiers d'une API
+            Python à un service Java ou à de l'administration Linux, et j'apprends vite un nouvel outil
+            quand le projet le demande.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section class="section section--tinted" id="competences" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Compétences</h2>
+        <div class="skills">
+          <article class="card skill-group skill-group--pink">
+            <h3>Bas niveau</h3>
+            <ul class="badges">
+              <li class="badge">C</li>
+              <li class="badge">C++</li>
+              <li class="badge">Rust</li>
+              <li class="badge">Notions d'assembleur</li>
+            </ul>
+          </article>
+          <article class="card skill-group skill-group--blue">
+            <h3>Back-end</h3>
+            <ul class="badges">
+              <li class="badge">Python / FastAPI</li>
+              <li class="badge">Java / Spring Boot</li>
+              <li class="badge">PHP / Symfony</li>
+            </ul>
+          </article>
+          <article class="card skill-group skill-group--green">
+            <h3>Bases de données</h3>
+            <ul class="badges">
+              <li class="badge">PostgreSQL</li>
+              <li class="badge">MongoDB</li>
+              <li class="badge">SQLite</li>
+            </ul>
+          </article>
+          <article class="card skill-group skill-group--yellow">
+            <h3>Outils</h3>
+            <ul class="badges">
+              <li class="badge">Docker</li>
+              <li class="badge">Git</li>
+              <li class="badge">Linux (Arch)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETS ===================== -->
+    <section class="section" id="projets" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projets</h2>
+        <!-- Les cartes sont générées par js/main.js à partir du tableau `projects` -->
+        <div class="projects" data-projects>
+          <noscript><p>Activez JavaScript pour afficher la liste des projets.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARCOURS ===================== -->
+    <section class="section section--tinted" id="parcours" aria-labelledby="path-title">
+      <div class="container">
+        <h2 class="section__title" id="path-title">Parcours</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__date">Février – juin 2027</p>
+            <h3 class="timeline__title">Stage recherché</h3>
+            <!-- TODO : préciser le type de missions recherchées si besoin -->
+            <p>Je recherche un stage, idéalement autour du développement bas niveau ou du back-end.</p>
+          </li>
+          <li class="timeline__item">
+            <!-- TODO : vérifier / préciser les dates exactes du stage -->
+            <p class="timeline__date">2026 · 8 semaines</p>
+            <h3 class="timeline__title">Stage — SKF Aeroengine France</h3>
+            <p>Développement de FLOCON, une API REST qui automatise la génération de rapports Excel à partir des données industrielles du MES.</p>
+          </li>
+          <li class="timeline__item">
+            <!-- TODO : vérifier l'année d'entrée -->
+            <p class="timeline__date">Depuis 2025</p>
+            <h3 class="timeline__title">BUT Informatique — IUT de Maubeuge</h3>
+            <p>Université Polytechnique Hauts-de-France, parcours Réalisation d'Applications : conception, développement, validation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <div class="card contact">
+          <p class="contact__lead">
+            Je recherche un <strong>stage de février à juin 2027</strong>.
+            N'hésitez pas à me contacter&nbsp;!
+          </p>
+          <ul class="contact__links">
+            <!-- TODO : remplacer par ton adresse e-mail -->
+            <li><a class="btn btn--primary" href="mailto:TODO@example.com">E-mail</a></li>
+            <!-- TODO : remplacer par ton profil GitHub -->
+            <li><a class="btn btn--ghost" href="https://github.com/TODO" rel="noopener">GitHub</a></li>
+            <!-- TODO : remplacer par ton profil LinkedIn -->
+            <li><a class="btn btn--ghost" href="https://www.linkedin.com/in/TODO" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Matt</p>
+      <p class="site-footer__legal">Mii est une marque de Nintendo. Site non affilié à Nintendo.</p>
+    </div>
+  </footer>
+</body>
+</html>
