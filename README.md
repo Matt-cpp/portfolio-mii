@@ -10,7 +10,8 @@ Site portfolio **100 % statique** : HTML, CSS et JavaScript vanilla, sans framew
 ├── assets/
 │   ├── mii/
 │   │   ├── mii.png         # à fournir : Mii de face, fond transparent
-│   │   └── mii-wave.png    # optionnel : Mii qui salue
+│   │   ├── mii-wave.png    # optionnel : Mii qui salue
+│   │   └── mii-pose-1.png… # optionnel : poses prises au clic
 │   └── projects/           # captures d'écran des projets
 └── README.md
 ```
@@ -26,6 +27,7 @@ Ouvrir `index.html` dans un navigateur suffit.
 3. *(Optionnel)* Ajoute `assets/mii/mii-wave.png`, le même Mii qui salue, **au même cadrage** que `mii.png`.
    - S'il existe, le Mii salue au survol / clic.
    - Sinon, il fait un petit rebond.
+4. *(Optionnel)* Ajoute d'autres poses nommées `mii-pose-1.png`, `mii-pose-2.png`, `mii-pose-3.png`… (numérotation continue, même cadrage). À chaque clic, le Mii prend une pose au hasard, différente de la précédente, pendant 2 s.
 
 Tant que `mii.png` est absent, un cercle gris « Mii ici » s'affiche à la place.
 
