@@ -72,29 +72,26 @@
       imageAlt: "Capture d'écran de l'API FLOCON",
     },
     {
-      title: 'Serveur Matrix auto-hébergé',
+      title: 'Homeserver',
       context: 'Projet personnel',
       description:
-        'Homeserver Matrix (Tuwunel) installé et administré sur mon propre nom de domaine : une messagerie décentralisée que je maîtrise de bout en bout.',
-      tech: ['Matrix', 'Tuwunel', 'Linux'], // TODO : ajouter Docker, reverse proxy… si utilisés
+        "PC d'occasion detourné en machine Linux pour y héberger des sites web et autres service.",
+      tech: ['Matrix', 'Jellyfin', 'Linux', 'Docker', 'Administration réseau', 'Reverse proxy'],
       github: null, // TODO : URL du dépôt de configuration, s'il est public
       demo: null,
       image: null, // TODO : 'assets/projects/matrix.png'
       imageAlt: "Capture d'écran d'un client Matrix connecté au serveur",
     },
-    // TODO : remplacer cet emplacement libre par un vrai projet
-    { placeholder: true },
-    // Modèle à copier :
-    // {
-    //   title: 'Mon projet',
-    //   context: 'Projet universitaire',
-    //   description: 'Ce que fait le projet, en une ou deux phrases.',
-    //   tech: ['Rust'],
-    //   github: 'https://github.com/TODO/mon-projet',
-    //   demo: null,
-    //   image: 'assets/projects/mon-projet.png',
-    //   imageAlt: "Capture d'écran de mon projet",
-    // },
+    {
+      title: 'Mon projet',
+      context: 'Projet universitaire',
+      description: 'Ce que fait le projet, en une ou deux phrases.',
+      tech: ['Rust'],
+      github: 'https://github.com/TODO/mon-projet',
+      demo: null,
+      image: 'assets/projects/mon-projet.png',
+      imageAlt: "Capture d'écran de mon projet",
+    },
   ];
 
   /* ------------------------------------------------------------------------
@@ -126,6 +123,13 @@
      ------------------------------------------------------------------------ */
   const MII_SRC = 'assets/mii/mii.png';
   const MII_WAVE_SRC = 'assets/mii/mii-wave.png';
+  /* Poses prises au clic : déposer les images dans assets/mii/ en les nommant
+     mii-pose-1.png, mii-pose-2.png, mii-pose-3.png… (numérotation continue,
+     sans trou). Elles sont détectées automatiquement ; mii-wave.png en fait
+     aussi partie s'il existe. */
+  const MII_POSE_PATTERN = (n) => `assets/mii/mii-pose-${n}.png`;
+  const MII_POSE_MAX = 50;
+  const MII_POSE_DURATION = 2000; // ms avant de revenir à la pose normale
 
   /* 4a. Image de secours : si mii.png est absent, on affiche le cercle gris
          « Mii ici » (géré en CSS par la classe .is-missing). */
@@ -177,8 +181,38 @@
   let lastReaction = -1;
   let lastReactionAt = 0;
   let waveTimer = null;
+  let poses = [];
+  let lastPose = -1;
 
-  imageExists(MII_WAVE_SRC).then((exists) => { hasWave = exists; });
+  imageExists(MII_WAVE_SRC).then((exists) => {
+    hasWave = exists;
+    if (exists) poses.unshift(MII_WAVE_SRC);
+  });
+
+  // Détecte mii-pose-1.png, mii-pose-2.png… jusqu'au premier fichier absent.
+  // imageExists précharge aussi les images : le changement de pose est instantané.
+  (async function loadPoses() {
+    for (let n = 1; n <= MII_POSE_MAX; n += 1) {
+      const src = MII_POSE_PATTERN(n);
+      if (!(await imageExists(src))) break;
+      poses.push(src);
+    }
+  })();
+
+  function pickPose() {
+    let index;
+    do {
+      index = Math.floor(Math.random() * poses.length);
+    } while (poses.length > 1 && index === lastPose);
+    lastPose = index;
+    return poses[index];
+  }
+
+  function showPose(src, duration) {
+    clearTimeout(waveTimer);
+    miiImg.src = src;
+    waveTimer = setTimeout(() => { miiImg.src = MII_SRC; }, duration);
+  }
 
   function pickReaction() {
     const list = t.reactions;
@@ -204,11 +238,12 @@
       return;
     }
 
-    if (hasWave && miiImg) {
-      // Le Mii salue pendant 1,6 s, puis revient à sa pose normale.
-      clearTimeout(waveTimer);
-      miiImg.src = MII_WAVE_SRC;
-      waveTimer = setTimeout(() => { miiImg.src = MII_SRC; }, 1600);
+    if (!fromHover && poses.length > 0 && miiImg) {
+      // Au clic : une pose différente de la précédente, puis retour à la normale.
+      showPose(pickPose(), MII_POSE_DURATION);
+    } else if (hasWave && miiImg) {
+      // Au survol : le Mii salue pendant 1,6 s, puis revient à sa pose normale.
+      showPose(MII_WAVE_SRC, 1600);
     } else {
       bounce();
     }
