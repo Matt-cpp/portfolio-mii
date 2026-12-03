@@ -11,8 +11,7 @@ Site portfolio **100 % statique** : HTML, CSS et JavaScript vanilla, sans framew
 │   ├── mii/
 │   │   ├── mii.png         # à fournir : Mii de face, fond transparent
 │   │   └── mii-wave.png    # optionnel : Mii qui salue
-│   ├── projects/           # captures d'écran des projets
-│   └── cv-matt.pdf         # à fournir : le CV
+│   └── projects/           # captures d'écran des projets
 └── README.md
 ```
 

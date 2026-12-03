@@ -29,7 +29,6 @@
         'Je cherche un stage de février à juin 2027 !',
         "J'ai passé 8 semaines chez SKF Aeroengine à automatiser des rapports Excel.",
         "J'héberge mon propre serveur Matrix, sous Arch Linux bien sûr.",
-        'Mon CV est juste en dessous, un clic suffit !',
         'Pointeurs, mémoire, assembleur… ça ne me fait pas peur.',
       ],
       menuOpen: 'Ouvrir le menu',

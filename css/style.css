@@ -198,23 +198,35 @@ a:hover { color: var(--accent-strong); }
   font-weight: 500;
 }
 
-/* ---------- 4. Navigation ---------- */
+/* ---------- 4. Navigation ----------
+   Barre « pilule » flottante (adaptée de « CSS Pill Highlight Navigation Bar »,
+   CodeFronts, licence MIT) : verre dépoli, liens en pilules, section active
+   en pilule pleine. */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
   height: var(--header-h);
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px 0;
+  pointer-events: none;            /* seule la pilule capte les clics */
 }
 
 .nav {
+  pointer-events: auto;
+  position: relative;
   height: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 4px 6px 4px 4px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
 }
 
 .nav__logo {
@@ -222,12 +234,17 @@ a:hover { color: var(--accent-strong); }
   align-items: center;
   gap: 10px;
   margin-right: auto;
+  padding: 2px 14px 2px 2px;
+  border-radius: var(--radius-pill);
   color: var(--text);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.nav__logo:hover { color: var(--accent); }
+.nav__logo:hover { color: var(--accent); background: var(--accent-soft); }
 
 .mini-mii {
   position: relative;
@@ -240,16 +257,26 @@ a:hover { color: var(--accent-strong); }
 }
 .mini-mii img { width: 36px; height: 36px; object-fit: contain; }
 
+/* Séparateurs verticaux (desktop uniquement) */
+.nav__sep {
+  display: none;
+  width: 1px; height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
 /* Bouton menu (mobile) */
 .nav__toggle {
   width: 44px; height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
+.nav__toggle:hover { background: var(--accent-soft); }
 .nav__toggle-bar,
 .nav__toggle-bar::before,
 .nav__toggle-bar::after {
@@ -258,7 +285,7 @@ a:hover { color: var(--accent-strong); }
   border-radius: 2px;
   background: var(--text);
   position: relative;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 .nav__toggle-bar::before,
 .nav__toggle-bar::after { content: ""; position: absolute; left: 0; }
@@ -268,15 +295,19 @@ a:hover { color: var(--accent-strong); }
 .nav__toggle[aria-expanded="true"] .nav__toggle-bar::before { transform: translateY(6px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] .nav__toggle-bar::after { transform: translateY(-6px) rotate(-45deg); }
 
+/* Menu déroulant mobile : carte arrondie sous la pilule */
 .nav__menu {
   list-style: none;
   margin: 0;
-  padding: 12px 20px 20px;
+  padding: 8px;
   position: absolute;
-  top: var(--header-h);
+  top: calc(100% + 8px);
   left: 0; right: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   display: none;
   flex-direction: column;
@@ -287,23 +318,32 @@ a:hover { color: var(--accent-strong); }
   display: block;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  color: var(--text);
+  color: var(--text-muted);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.nav__menu a:hover,
-.nav__menu a[aria-current="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+.nav__menu a:hover { background: var(--accent-soft); color: var(--text); }
+.nav__menu a[aria-current="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-sm);
+}
 
 /* Bouton thème */
 .theme-toggle {
   width: 44px; height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 50%;
-  background: var(--surface);
+  background: transparent;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
 }
+.theme-toggle:hover { background: var(--accent-soft); }
 /* Icône lune (CSS pur) ; devient soleil en mode sombre */
 .theme-toggle__icon {
   width: 18px; height: 18px;
@@ -641,18 +681,31 @@ a:hover { color: var(--accent-strong); }
 /* ---------- 9. Desktop (≥ 1000px) ---------- */
 @media (min-width: 1000px) {
   /* Menu horizontal, plus de bouton hamburger */
+  /* La pilule se resserre et se centre ; le hamburger disparaît */
+  .nav { width: fit-content; padding-right: 4px; }
+  .nav__logo { margin-right: 0; }
+  .nav__sep { display: block; }
   .nav__toggle { display: none; }
   .nav__menu {
     position: static;
     display: flex;
     flex-direction: row;
+    gap: 4px;
     padding: 0;
     background: none;
     border: 0;
+    border-radius: 0;
     box-shadow: none;
-    margin-right: 8px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
-  .nav__menu a { padding: 8px 14px; }
+  .nav__menu a {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.95rem;
+  }
+  .nav__menu a:hover { transform: scale(1.04); }
+  .nav__menu a[aria-current="true"]:hover { transform: none; }
 
   /* Mii à gauche, bulle à droite */
   .hero__inner {
@@ -692,6 +745,7 @@ a:hover { color: var(--accent-strong); }
     transition: none !important;
   }
   .btn:hover,
-  .project:hover { transform: none; }
+  .project:hover,
+  .nav__menu a:hover { transform: none; }
   .bubble__caret { display: none; }
 }
